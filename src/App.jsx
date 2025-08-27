@@ -17,6 +17,11 @@ function App() {
   const [selected, setSelected] = useState(0);
   const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
 
+  function generateUniqueNumber(min, max, previous) {
+    const next = Math.floor(Math.random() * max) + min;
+    return next !== previous ? next : generateUniqueNumber(min, max, previous);
+  }
+
   return (
     <div className="m-4 flex flex-col gap-2">
       <h1 className="text-2xl">Anecdotes</h1>
@@ -36,7 +41,7 @@ function App() {
         <Button
           className="border-rose-400 bg-rose-400 hover:text-rose-400"
           handleClick={() =>
-            setSelected((anecdotes.length * Math.random()) | 0)
+            setSelected(generateUniqueNumber(0, anecdotes.length, selected))
           }
           text="Get new anecdote"
         />

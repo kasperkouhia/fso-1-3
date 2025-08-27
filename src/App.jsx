@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Anecdote from "./components/Anecdote";
+import Button from "./components/Button";
 
 function App() {
   const anecdotes = [
@@ -21,24 +22,24 @@ function App() {
       <h1 className="text-2xl">Anecdotes</h1>
       <Anecdote anecdote={anecdotes[selected]} votes={votes[selected]} />
       <div className="flex gap-2">
-        <button
-          onClick={() =>
+        <Button
+          className="border-sky-400 bg-sky-400 hover:text-sky-400"
+          handleClick={() =>
             setVotes(() =>
               votes.map((current, index) =>
                 index === selected ? ++current : current,
               ),
             )
           }
-          className="over:cursor-pointer border-2 border-sky-400 bg-sky-400 px-4 py-2 text-white hover:cursor-pointer hover:bg-white hover:text-sky-400"
-        >
-          Vote
-        </button>
-        <button
-          onClick={() => setSelected((anecdotes.length * Math.random()) | 0)}
-          className="over:cursor-pointer border-2 border-rose-400 bg-rose-400 px-4 py-2 text-white hover:cursor-pointer hover:bg-white hover:text-rose-400"
-        >
-          Get new anecdote
-        </button>
+          text="Vote"
+        />
+        <Button
+          className="border-rose-400 bg-rose-400 hover:text-rose-400"
+          handleClick={() =>
+            setSelected((anecdotes.length * Math.random()) | 0)
+          }
+          text="Get new anecdote"
+        />
       </div>
     </div>
   );

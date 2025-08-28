@@ -17,6 +17,8 @@ function App() {
   const [selected, setSelected] = useState(0);
   const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
 
+  const mostVoted = votes.indexOf(Math.max(...votes));
+
   function generateUniqueNumber(min, max, previous) {
     const next = Math.floor(Math.random() * max) + min;
     return next !== previous ? next : generateUniqueNumber(min, max, previous);
@@ -24,28 +26,39 @@ function App() {
 
   return (
     <div className="m-4 flex flex-col gap-2">
-      <h1 className="text-2xl">Anecdotes</h1>
-      <Anecdote anecdote={anecdotes[selected]} votes={votes[selected]} />
-      <div className="flex gap-2">
-        <Button
-          className="border-sky-400 bg-sky-400 hover:text-sky-400"
-          handleClick={() =>
-            setVotes(() =>
-              votes.map((current, index) =>
-                index === selected ? ++current : current,
-              ),
-            )
-          }
-          text="Vote"
-        />
-        <Button
-          className="border-rose-400 bg-rose-400 hover:text-rose-400"
-          handleClick={() =>
-            setSelected(generateUniqueNumber(0, anecdotes.length, selected))
-          }
-          text="Get new anecdote"
-        />
-      </div>
+      <header>
+        <h1 className="text-4xl font-bold">Anecdotes</h1>
+      </header>
+      <main className="flex flex-col gap-2 [&>div]:flex [&>div]:flex-col [&>div]:gap-2">
+        <div>
+          <h2 className="text-xl font-bold">Anecdote #{selected + 1}</h2>
+          <Anecdote anecdote={anecdotes[selected]} votes={votes[selected]} />
+          <div className="flex gap-2">
+            <Button
+              className="border-sky-400 bg-sky-400 hover:text-sky-400"
+              handleClick={() =>
+                setVotes(() =>
+                  votes.map((current, index) =>
+                    index === selected ? ++current : current,
+                  ),
+                )
+              }
+              text="Vote"
+            />
+            <Button
+              className="border-rose-400 bg-rose-400 hover:text-rose-400"
+              handleClick={() =>
+                setSelected(generateUniqueNumber(0, anecdotes.length, selected))
+              }
+              text="Get new anecdote"
+            />
+          </div>
+        </div>
+        <div>
+          <h2 className="text-xl font-bold">Most voted anecdote</h2>
+          <Anecdote anecdote={anecdotes[mostVoted]} votes={votes[mostVoted]} />
+        </div>
+      </main>
     </div>
   );
 }
